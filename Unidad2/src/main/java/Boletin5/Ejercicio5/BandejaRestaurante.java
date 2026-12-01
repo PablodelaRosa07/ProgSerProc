@@ -11,7 +11,7 @@ public class BandejaRestaurante {
         this.comensalesQueComieron = 0;
     }
 
-    public synchronized void prepararYServirPlato() throws InterruptedException {
+    public void prepararYServirPlato() throws InterruptedException {
         System.out.println("Cocinero: Empezando a preparar un plato.");
         Thread.sleep(3000);
         this.platoDisponible = true;
@@ -20,7 +20,7 @@ public class BandejaRestaurante {
         notifyAll();
     }
 
-    public synchronized void esperarYComer(String nombreComensal) throws InterruptedException {
+    public void esperarYComer(String nombreComensal) throws InterruptedException {
         while (!this.platoDisponible) {
             System.out.println(nombreComensal+ ": Esperando a que el cocinero tenga listo el plato.");
             wait();

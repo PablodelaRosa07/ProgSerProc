@@ -14,8 +14,7 @@ public class Cuenta {
     public synchronized void ingresarDinero(int cantidad, String nombreHilo) {
         saldo += cantidad;
         System.out.println("[INGRESO] " + nombreHilo + " ha ingresado " + cantidad + "€. Saldo actual: " + saldo + "€");
-        // Avisamos a los hilos que estén esperando para retirar dinero
-        notifyAll();
+        notifyAll();    // Avisamos a los hilos que estén esperando para retirar dinero
     }
 
     public synchronized void retirarDinero(int cantidad, String nombreHilo) {

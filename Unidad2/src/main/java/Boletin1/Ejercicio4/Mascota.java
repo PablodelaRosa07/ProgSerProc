@@ -15,7 +15,7 @@ public class Mascota implements Runnable {
         System.out.println("La mascota " + nombre + " ha comenzado a comer. (Comida nº " + vecesComida + ")");
         
         try {
-            Thread.sleep(vecesComida * 1000L);
+            Thread.sleep(vecesComida * 1000);
         } catch (InterruptedException e) {
             System.out.println("El hilo de " + nombre + " fue interrumpido.");
         }

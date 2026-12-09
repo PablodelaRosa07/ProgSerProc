@@ -9,7 +9,7 @@ public class CajeroAutomatico {
 
     public void iniciarSimulacion() {
         System.out.println("INICIANDO CAJERO AUTOMÁTICO");
-        System.out.println("Saldo inicial de la cuenta: " + cuenta.getSaldo() + "€\n");
+        System.out.println("Saldo inicial de la cuenta: " + cuenta.getSaldo() + "€");
 
         // Creamos 2 hilos de ingreso y 2 de retirada (5 operaciones cada uno)
         HiloIngreso ingreso1 = new HiloIngreso(cuenta, "Hilo-Ingreso-1", 5);

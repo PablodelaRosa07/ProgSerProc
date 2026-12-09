@@ -20,7 +20,7 @@ public class PrincipalHilos {
         hilo1.start();
         hilo2.start();
 
-        while (hilo1.isAlive() || hilo2.isAlive()) {
+        while (hilo1.isAlive() || hilo2.isAlive()) {   // Para ir guardando el estado de un hilo hasta ue muera.
             Thread.State estado1 = hilo1.getState();
             if (estadosHilo1.get(estadosHilo1.size() - 1) != estado1) {
                 estadosHilo1.add(estado1);

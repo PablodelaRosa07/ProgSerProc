@@ -4,10 +4,10 @@ public class GestionaMascotas {
     public static void main(String[] args) {
         Mascota lulu = new Mascota("Lulú");
         int numCuidadores = 100;
-        Thread[] cuidadores = new Thread[numCuidadores];
+        Thread[] cuidadores = new Thread[numCuidadores];  // Crea la tabla para meter los cuidadores
 
         for (int i = 0; i < numCuidadores; i++) {
-            cuidadores[i] = new Thread(lulu, "Cuidador-" + (i + 1));
+            cuidadores[i] = new Thread(lulu, "Cuidador-" + (i + 1));  // Crea a los cuidadores
             cuidadores[i].start();
         }
 

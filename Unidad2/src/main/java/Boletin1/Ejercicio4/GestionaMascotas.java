@@ -17,7 +17,7 @@ public class GestionaMascotas {
         cuidador5.start();
 
         try {
-            cuidador1.join();
+            cuidador1.join();   // hace que un hilo espere a que otro hilo termine su ejecución antes de continuar
             cuidador2.join();
             cuidador3.join();
             cuidador4.join();
@@ -26,6 +26,6 @@ public class GestionaMascotas {
             e.printStackTrace();
         }
 
-        System.out.println("\nValor final del contador de veces que ha comido Lulú: " + lulu.getVecesComida());
+        System.out.println("Valor final del contador de veces que ha comido Lulú: " + lulu.getVecesComida());
     }
 }

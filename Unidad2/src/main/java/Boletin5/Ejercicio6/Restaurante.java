@@ -18,14 +18,14 @@ public class Restaurante {
 
     public void esperarCliente() throws InterruptedException {
         System.out.println("(Cocinero) Esperando a que haya clientes...");
-        hayClientes.acquire();
+        hayClientes.acquire();   // Solicita y toma un permiso antes de que un hilo acceda a un recurso compartido.
     }
 
     public void prepararMenu(int numeroMenu) throws InterruptedException {
         System.out.println("(Cocinero) Cliente detectado. Preparando menú " + numeroMenu + "...");
         Thread.sleep(tiempoCocinarMs);
         System.out.println("(Cocinero) Menú:" + numeroMenu + " listo para "+ capacidadPorMenu + " comensales.");
-        hayMenu.release(capacidadPorMenu);
+        hayMenu.release(capacidadPorMenu);  // Devuelve un permiso al semaforo
     }
 
     public void avisarLlegadaCliente(int idComensal) {

@@ -10,6 +10,12 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 
 public class ApuntesMultihilo {
+	
+	// Normalmente, el sujeto activo que hace cosas en bucle tiene un runnable y es iniciado con Thread
+	// Cuando es un recurso por el que compiten (bandeja, cuenta bancaria, taller...), es monitor o semaforo
+	
+	// USAR MONITOR CUANDO EL PROBLEMA GIRA EN TORNO A UN RECURSO COMPARTIDO (bandeja..., solo pueden pasar de un lado, al contrario no, como una calle contramano). wait(), notify().
+	// USAR SEMAFORO CUANDO EL ENUNCIADO PONE X PLAZAS (por ejemplo, un parking con 10 plazas). acquire() y realise().
 
     // =====================================================================
     // BLOQUE 1. HILOS: QUÉ SON Y CÓMO SE CREAN

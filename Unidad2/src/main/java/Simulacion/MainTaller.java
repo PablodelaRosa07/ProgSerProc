@@ -1,15 +1,15 @@
 package Simulacion;
 
-public class MainTaller {
+public class MainTaller {  // 
 
     public static void main(String[] args) {
         int totalCoches = 20;
 
         ColaTaller colaA = new ColaTaller(totalCoches);
         Mecanico mecanicoA = new Mecanico("Mecánico 1", colaA, 5);
-        Thread hiloA = new Thread(mecanicoA);
+        Thread hiloA = new Thread(mecanicoA);  // crea el proceso para que haga el runnable
 
-        hiloA.start();
+        hiloA.start();  // inicia el proceso
 
         try {
             hiloA.join();

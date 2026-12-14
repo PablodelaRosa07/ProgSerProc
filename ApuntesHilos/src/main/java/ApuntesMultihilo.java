@@ -10,6 +10,12 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 
 public class ApuntesMultihilo {
+	
+	// Normalmente, el sujeto activo que hace cosas en bucle tiene un runnable y es iniciado con Thread
+	// Cuando es un recurso por el que compiten (bandeja, cuenta bancaria, taller...), es monitor o semaforo
+	
+	// USAR MONITOR CUANDO EL PROBLEMA GIRA EN TORNO A UN RECURSO COMPARTIDO (bandeja..., solo pueden pasar de un lado, al contrario no, como una calle contramano). wait(), notify().
+	// USAR SEMAFORO CUANDO EL ENUNCIADO PONE X PLAZAS (por ejemplo, un parking con 10 plazas). acquire() y realise().
 
     // =====================================================================
     // BLOQUE 1. HILOS: QUÉ SON Y CÓMO SE CREAN
@@ -658,4 +664,21 @@ public class ApuntesMultihilo {
 
         System.out.println("\nHilo principal terminado");
     }
+    
+    
+    
+    /*  
+        1.  run() llamado directamente no crea un hilo; hay que usar start().
+		2.  El orden de ejecución entre hilos es impredecible: no hay una única salida correcta.
+		3.  volatile garantiza visibilidad, no atomicidad (contador++ sigue siendo una condición de carrera).
+		4.  wait(), notify() y notifyAll() son de Object, no de Thread, y exigen tener el lock (si no: IllegalMonitorStateException).
+		5.  wait() se pone siempre dentro de un while, no de un if.
+		6.  sleep() no libera el lock; wait() sí lo libera.
+		7.  La prioridad es solo una sugerencia; no garantiza el orden. fair = true en Semaphore sí concede por orden de llegada.
+		8.  stop() ya no se puede usar (Java 20+ lanza UnsupportedOperationException): se usa interrupt().
+		9.  synchronized en método estático bloquea el lock de clase, no el del objeto.
+		10.  Los estados de Java son: NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED. Esperar E/S sigue siendo RUNNABLE.
+		11.  Interbloqueo = 4 condiciones a la vez (exclusión mutua, retención y espera, no expropiación, espera circular). Basta romper una.
+		12.  Inanición ≠ interbloqueo: en la inanición el sistema sigue funcionando, pero un hilo nunca consigue el recurso.
+     */
 }

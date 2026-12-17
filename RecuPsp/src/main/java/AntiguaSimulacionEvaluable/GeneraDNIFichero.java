@@ -38,7 +38,7 @@ public class GeneraDNIFichero {
         try (
             // Lee y escribe por linea
             BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(nombreFichero)));
-            BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream("DNIs.txt")))
+            BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream("src/main/resources/Psp/DNIs.txt")))
         ) {
             // la linea es leida
             String linea = br.readLine();

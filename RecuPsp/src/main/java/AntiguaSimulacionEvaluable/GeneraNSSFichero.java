@@ -38,7 +38,7 @@ public class GeneraNSSFichero {
         try (
         		// Lee y escribe por linea
             BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(nombreFichero)));
-            BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream("NSSs.txt")))
+            BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream("src/main/resources/Psp/NSSs.txt")))
         ) {
         	// la linea es leida 
             String linea = br.readLine();

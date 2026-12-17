@@ -76,7 +76,7 @@ public class Provincias {
 
         // Lee por linea el txt / Escribe por linea en el txt nuevo
         try (BufferedReader br = new BufferedReader(new FileReader(ficheroEntrada));
-             BufferedWriter bw = new BufferedWriter(new FileWriter(ficheroSalida))) {
+             BufferedWriter bw = new BufferedWriter(new FileWriter("src/main/resources/FicherosCreados/" +ficheroSalida))) {
 
         	// Lee la linea en la que se encuentra
             String lineaActual = br.readLine();

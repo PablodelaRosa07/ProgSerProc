@@ -165,7 +165,10 @@ public class GeneradorHacienda {
                 System.out.println("Resultados (" + etiqueta + ")");
                 System.out.println("Líneas con " + etiqueta + ": " + coincidencia);
                 System.out.println("Líneas totales procesadas: " + lineasTotales);
-                System.out.printf("Porcentaje de personas con %s: %.2f%%%n", etiqueta, porcentaje);
+                
+                // Hace el porcentaje y redondea
+                double porcentajeRedondeado = Math.round(porcentaje * 100.0) / 100.0;
+                System.out.println("Porcentaje de personas con " + etiqueta + ": " + porcentajeRedondeado + "%");
             } catch (NumberFormatException e) {
                 System.out.println("No se pudieron interpretar los números recibidos para " + etiqueta + ": " + lineaDatos);
             }

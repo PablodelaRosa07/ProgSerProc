@@ -12,6 +12,7 @@ public class HiloReserva extends Thread {
         this.comprobarFuturo = comprobarFuturo;
     }
 
+    // Intentas reservar
     @Override
     public void run() {  // No llamas a run, usas el objeto Thread para ejecutar la clase. 
         if (comprobarFuturo) {
